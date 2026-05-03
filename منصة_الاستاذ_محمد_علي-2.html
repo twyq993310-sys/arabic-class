@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة أ. محمد علي سليمان</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a6b3c;--green-dark:#0d3d22;--green-light:#e8f5ee;--green-mid:#2d9259;
+  --red:#c0392b;--red-light:#fdecea;
+  --gold:#c9860c;--gold-light:#fef9e7;
+  --blue:#1a5fa8;--blue-light:#ebf3fd;
+  --bg:#f4f2ed;--white:#fff;--text:#1a1a1a;--gray:#666;--border:#ddd8ce;
+}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh}
+.page{display:none}
+.page.active{display:block}
+
+/* ===== TOP NAV ===== */
+.nav{background:var(--green);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-title{font-family:'Amiri',serif;font-size:1.05rem;font-weight:700}
+.nav-back{background:rgba(255,255,255,0.18);border:none;color:#fff;padding:5px 14px;border-radius:20px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px}
+
+/* ===== WRAP ===== */
+.wrap{padding:14px;max-width:550px;margin:0 auto}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:none;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-green{background:var(--green);color:#fff;width:100%;display:block;padding:13px}
+.btn-red-o{background:var(--red-light);color:var(--red);border:1.5px solid #f5c6c6}
+.btn-gray{background:#f0ede8;color:#444;border:1px solid var(--border)}
+.btn-sm{padding:5px 12px;font-size:13px}
+
+/* ===== CARD ===== */
+.card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+
+/* ===== FORM ===== */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--gray);margin-bottom:4px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'Tajawal',sans-serif;font-size:14px;background:#fff;color:var(--text)
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.field textarea{resize:vertical;min-height:72px}
+
+/* ===== HOME ===== */
+#home{background:linear-gradient(165deg,#0a3520,#1a6b3c,#2d9259);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.home-box{width:100%;max-width:440px;text-align:center}
+.home-logo{width:84px;height:84px;background:rgba(255,255,255,0.13);border:2px solid rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 16px}
+.home-name{font-family:'Amiri',serif;font-size:1.75rem;color:#fff;margin-bottom:4px}
+.home-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:22px;line-height:1.6}
+.home-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.home-chip{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:12px;cursor:pointer;text-align:center}
+.home-chip:hover{background:rgba(255,255,255,0.18)}
+.home-chip .icon{font-size:1.4rem;margin-bottom:4px}
+.home-chip .lbl{font-size:13px;color:rgba(255,255,255,0.88);font-weight:700}
+.notices-panel{background:rgba(255,255,255,0.09);border-radius:12px;padding:12px;margin-bottom:16px;text-align:right}
+.notices-hdr{font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:7px}
+.notice-item{border-right:3px solid #f0c040;padding:5px 8px;margin-bottom:5px;font-size:13px;color:rgba(255,255,255,0.88);line-height:1.5}
+.home-btns{display:flex;flex-direction:column;gap:10px}
+.home-btn-student{background:#fff;color:var(--green-dark);border:none;border-radius:12px;padding:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+.home-btn-student:hover{background:#e8f5ee}
+.home-btn-teacher{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.28);border-radius:12px;padding:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+.home-btn-teacher:hover{background:rgba(255,255,255,0.18)}
+
+/* ===== OVERLAY ===== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:500;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:18px 16px 28px;max-height:80vh;overflow-y:auto}
+.sheet-bar{width:36px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 14px}
+.sheet-title{font-family:'Amiri',serif;font-size:1.15rem;color:var(--green);margin-bottom:14px}
+.sheet-close{float:left;background:var(--bg);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--gray);font-size:14px;line-height:28px;text-align:center}
+.sched-table{width:100%;border-collapse:collapse;font-size:13px}
+.sched-table th{background:var(--green);color:#fff;padding:8px 10px;text-align:right;font-weight:700}
+.sched-table td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.sched-table tr:nth-child(even) td{background:var(--green-light)}
+.center-card{background:var(--green-light);border-right:4px solid var(--green);border-radius:10px;padding:12px 14px}
+.center-card h3{color:var(--green-dark);font-size:15px;margin-bottom:6px}
+.center-card p{font-size:13px;color:var(--gray);line-height:1.8}
+.center-card a{color:var(--green-mid);font-weight:700;text-decoration:none}
+
+/* ===== LOGIN ===== */
+.login-box{max-width:330px;margin:60px auto 0;background:#fff;border-radius:18px;padding:24px;border:1px solid var(--border)}
+.login-title{text-align:center;font-weight:700;color:var(--green);font-size:15px;margin-bottom:18px;line-height:1.6}
+.login-err{background:var(--red-light);color:var(--red);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:none}
+
+/* ===== QUIZ ===== */
+.q-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;margin-bottom:12px}
+.q-badge{display:inline-block;background:var(--green-light);color:var(--green-mid);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:10px}
+.q-text{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:12px}
+.q-options{display:flex;flex-direction:column;gap:7px}
+.q-opt{padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);background:#fff;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;text-align:right;color:var(--text);transition:all .15s;width:100%}
+.q-opt:hover:not([disabled]){border-color:var(--green);background:var(--green-light)}
+.q-opt.selected{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:700}
+.q-opt.correct{border-color:#27ae60 !important;background:#eafaf1 !important;color:#1e8449 !important;font-weight:700}
+.q-opt.wrong{border-color:var(--red) !important;background:var(--red-light) !important;color:var(--red) !important;font-weight:700}
+.q-feedback{margin-top:8px;font-size:13px;font-weight:700;padding:7px 10px;border-radius:8px}
+.q-feedback.ok{background:#eafaf1;color:#1e8449}
+.q-feedback.bad{background:var(--red-light);color:var(--red)}
+.q-feedback.note{background:var(--green-light);color:var(--green)}
+.result-banner{background:#fff;border-radius:14px;border:2px solid var(--green);padding:20px;text-align:center;margin-bottom:14px}
+.result-score{font-size:2.2rem;font-weight:800;color:var(--green)}
+.result-msg{font-size:15px;font-weight:700;color:var(--green-dark);margin-top:6px}
+
+/* ===== TEACHER DASHBOARD ===== */
+.t-hero{background:linear-gradient(135deg,#0a3520,#1a6b3c);color:#fff;padding:14px 16px}
+.t-name{font-family:'Amiri',serif;font-size:1.12rem;font-weight:700}
+.t-role{font-size:12px;opacity:.72;margin-top:2px}
+.tabs-bar{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto}
+.tab{padding:11px 14px;border:none;background:none;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;color:var(--gray);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px}
+.tab.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat-box{background:#fff;border-radius:12px;border:1px solid var(--border);padding:10px;text-align:center}
+.stat-num{font-size:1.5rem;font-weight:800;color:var(--green)}
+.stat-lbl{font-size:11px;color:var(--gray);margin-top:2px}
+
+/* ===== ADMIN QUESTION CARD ===== */
+.admin-q{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.admin-q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.type-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.badge-mcq{background:var(--blue-light);color:var(--blue)}
+.badge-txt{background:var(--gold-light);color:var(--gold)}
+.admin-q-text{font-size:14px;font-weight:500;margin-bottom:6px}
+.admin-q-opts{font-size:12px;color:var(--gray);line-height:2}
+.correct-opt{color:var(--green);font-weight:700}
+
+/* ===== RESPONSE CARD ===== */
+.resp-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.resp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.resp-name{font-weight:700;font-size:14px}
+.resp-class{font-size:12px;color:var(--gray)}
+.resp-score{background:var(--green-light);color:var(--green);font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px}
+.resp-score.text-only{background:var(--gold-light);color:var(--gold)}
+.resp-detail{font-size:12px;color:var(--gray);line-height:1.9;margin-top:6px}
+
+/* ===== ADD Q FORM ===== */
+.add-q-box{background:var(--green-light);border:2px dashed var(--green-mid);border-radius:14px;padding:16px;margin-bottom:12px}
+.add-q-title{font-weight:700;color:var(--green-dark);font-size:15px;margin-bottom:14px}
+.type-toggle{display:flex;gap:6px;margin-bottom:14px}
+.type-btn{flex:1;padding:9px;border-radius:9px;border:1.5px solid var(--border);background:#fff;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--gray)}
+.type-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* OPTIONS BUILDER */
+.opts-builder{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.opt-row{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:6px 10px;cursor:pointer;transition:all .15s}
+.opt-row.is-correct{border-color:var(--green);background:var(--green-light)}
+.opt-row-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt-row.is-correct .opt-row-radio{border-color:var(--green);background:var(--green)}
+.opt-row.is-correct .opt-row-radio::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
+.opt-row input{flex:1;border:none;background:transparent;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);outline:none}
+.opt-row-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0}
+.opt-row-del:hover{color:var(--red)}
+.btn-add-opt{background:#fff;border:1.5px dashed var(--green-mid);color:var(--green);border-radius:9px;padding:8px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;width:100%}
+
+/* ===== SCHED / CENTER / NOTICES EDITORS ===== */
+.sc-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:7px;align-items:center;margin-bottom:7px}
+.sc-row input{padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:'Tajawal',sans-serif;font-size:13px;background:#fff}
+.sc-row input:focus{outline:none;border-color:var(--green)}
+.notice-row-ed{display:flex;gap:7px;margin-bottom:7px;align-items:flex-start}
+.notice-row-ed textarea{flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:'Tajawal',sans-serif;font-size:13px;resize:vertical;min-height:52px}
+.notice-row-ed textarea:focus{outline:none;border-color:var(--green)}
+
+.divider{height:1px;background:var(--border);margin:12px 0}
+.empty-msg{text-align:center;color:var(--gray);font-size:14px;padding:24px}
+.yellow-note{background:var(--gold-light);border:1px solid #e5c96e;border-radius:12px;color:#7a5600;padding:10px 12px;font-size:13px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- ================== HOME ================== -->
+<div id="home" class="page active">
+  <div style="background:linear-gradient(165deg,#0a3520,#1a6b3c,#2d9259);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px">
+    <div class="home-box">
+      <div class="home-logo">📚</div>
+      <div class="home-name">أ. محمد علي سليمان</div>
+      <div class="home-sub">مدرس اللغة العربية · ابتدائي وإعدادي · الإسكندرية</div>
+      <div class="home-chips">
+        <div class="home-chip" onclick="openSheet('sh-sched')"><div class="icon">🗓️</div><div class="lbl">مواعيد المدرس</div></div>
+        <div class="home-chip" onclick="openSheet('sh-center')"><div class="icon">🏫</div><div class="lbl">مكان السنتر</div></div>
+      </div>
+      <div class="notices-panel">
+        <div class="notices-hdr">📌 ملاحظات مهمة</div>
+        <div id="home-notices"><div style="font-size:12px;color:rgba(255,255,255,.35)">لا توجد ملاحظات</div></div>
+      </div>
+      <div class="home-btns">
+        <button class="home-btn-student" onclick="goTo('pg-student')">🎓 أنا طالب — ابدأ مسابقة اليوم</button>
+        <button class="home-btn-teacher" onclick="goTo('pg-login')">🔐 لوحة المدرس</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- sheet: schedule -->
+<div class="overlay" id="sh-sched" onclick="maybeCloseSheet(event,'sh-sched')">
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <button class="sheet-close" onclick="closeSheet('sh-sched')">✕</button>
+    <div class="sheet-title">🗓️ مواعيد الحصص</div>
+    <div id="sched-view-content"></div>
+  </div>
+</div>
+
+<!-- sheet: center -->
+<div class="overlay" id="sh-center" onclick="maybeCloseSheet(event,'sh-center')">
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <button class="sheet-close" onclick="closeSheet('sh-center')">✕</button>
+    <div class="sheet-title">🏫 مكان السنتر</div>
+    <div id="center-view-content"></div>
+  </div>
+</div>
+
+<!-- ================== STUDENT ================== -->
+<div id="pg-student" class="page">
+  <div class="nav"><span class="nav-title">📚 مسابقة اللغة العربية</span><button class="nav-back" onclick="goTo('home')">← رجوع</button></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="card-title">✏️ بياناتك</div>
+      <div class="field"><label>الاسم الكامل</label><input type="text" id="s-name" placeholder="اكتب اسمك..."></div>
+      <div class="field">
+        <label>الصف الدراسي</label>
+        <select id="s-class">
+          <option value="">— اختر الصف —</option>
+          <optgroup label="ابتدائي">
+            <option>الصف الأول الابتدائي</option><option>الصف الثاني الابتدائي</option>
+            <option>الصف الثالث الابتدائي</option><option>الصف الرابع الابتدائي</option>
+            <option>الصف الخامس الابتدائي</option><option>الصف السادس الابتدائي</option>
+          </optgroup>
+          <optgroup label="إعدادي">
+            <option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option>الصف الثالث الإعدادي</option>
+          </optgroup>
+        </select>
+      </div>
+      <button class="btn btn-green" onclick="startQuiz()">ابدأ المسابقة ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================== QUIZ ================== -->
+<div id="pg-quiz" class="page">
+  <div class="nav"><span class="nav-title" id="quiz-nav-title">مسابقة اليوم</span><button class="nav-back" onclick="confirmExit()">✕ خروج</button></div>
+  <div class="wrap">
+    <div id="quiz-body"></div>
+    <div id="quiz-actions">
+      <button class="btn btn-green" id="btn-submit" onclick="submitQuiz()">✅ إرسال الإجابات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================== LOGIN ================== -->
+<div id="pg-login" class="page">
+  <div class="nav"><span class="nav-title">🔐 دخول المدرس</span><button class="nav-back" onclick="goTo('home')">← رجوع</button></div>
+  <div class="wrap">
+    <div class="login-box">
+      <div class="login-title">لوحة تحكم المدرس<br><span style="font-size:12px;color:var(--gray);font-weight:400">أ. محمد علي سليمان</span></div>
+      <div class="login-err" id="login-err">❌ كلمة السر غلط!</div>
+      <div class="field"><label>كلمة السر</label><input type="password" id="pass-input" placeholder="ادخل كلمة السر..." onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-green" onclick="doLogin()">دخول ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================== TEACHER ================== -->
+<div id="pg-teacher" class="page">
+  <div class="t-hero">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="t-name">أ. محمد علي سليمان</div><div class="t-role">مدرس لغة عربية — الإسكندرية</div></div>
+      <button class="nav-back" onclick="goTo('home')">خروج</button>
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <button class="tab active" onclick="switchTab(this,'tp-questions')">📝 الأسئلة</button>
+    <button class="tab" onclick="switchTab(this,'tp-add')">➕ إضافة</button>
+    <button class="tab" onclick="switchTab(this,'tp-responses')">📊 الإجابات</button>
+    <button class="tab" onclick="switchTab(this,'tp-schedule')">🗓️ المواعيد</button>
+    <button class="tab" onclick="switchTab(this,'tp-center')">🏫 السنتر</button>
+    <button class="tab" onclick="switchTab(this,'tp-notices')">📌 ملاحظات</button>
+  </div>
+  <div class="wrap">
+
+    <!-- TAB: Questions -->
+    <div class="tab-pane active" id="tp-questions">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:13px;color:var(--gray)">أسئلة اليوم</span>
+        <span id="today-date" style="font-size:13px;font-weight:700;color:var(--green)"></span>
+      </div>
+      <div id="questions-list"></div>
+      <button class="btn btn-red-o" style="width:100%;margin-top:6px" onclick="clearDay()">🗑️ مسح اليوم كله (الأسئلة + الإجابات)</button>
+    </div>
+
+    <!-- TAB: Add Question -->
+    <div class="tab-pane" id="tp-add">
+      <div class="add-q-box">
+        <div class="add-q-title">➕ إضافة سؤال جديد</div>
+
+        <!-- type toggle -->
+        <div class="type-toggle">
+          <button class="type-btn active" id="type-btn-mcq" onclick="setQType('mcq')">☑️ اختيار متعدد</button>
+          <button class="type-btn" id="type-btn-txt" onclick="setQType('txt')">✍️ إجابة نصية</button>
+        </div>
+
+        <!-- question text -->
+        <div class="field"><label>نص السؤال</label><input type="text" id="new-q-text" placeholder="اكتب السؤال هنا..."></div>
+
+        <!-- MCQ options -->
+        <div id="mcq-section">
+          <label style="font-size:12px;font-weight:700;color:var(--gray);display:block;margin-bottom:7px">
+            الخيارات — اضغط على الدائرة ◯ قدام الإجابة الصحيحة ✓
+          </label>
+          <div class="opts-builder" id="opts-builder"></div>
+          <button class="btn-add-opt" onclick="addOption()">+ إضافة خيار</button>
+        </div>
+
+        <!-- Text answer model -->
+        <div id="txt-section" style="display:none">
+          <div class="field"><label>الإجابة النموذجية (اختياري — للمراجعة)</label><input type="text" id="model-answer" placeholder="الإجابة الصحيحة..."></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn btn-green" onclick="addQuestion()">✅ إضافة السؤال</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Responses -->
+    <div class="tab-pane" id="tp-responses">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div id="responses-list"></div>
+    </div>
+
+    <!-- TAB: Schedule -->
+    <div class="tab-pane" id="tp-schedule">
+      <div class="card">
+        <div class="card-title">🗓️ جدول الحصص</div>
+        <div id="sc-editor"></div>
+        <button class="btn btn-gray btn-sm" style="margin-top:6px" onclick="addSchedRow()">+ إضافة صف</button>
+        <div class="divider"></div>
+        <button class="btn btn-green" onclick="saveSched()">💾 حفظ الجدول</button>
+      </div>
+    </div>
+
+    <!-- TAB: Center -->
+    <div class="tab-pane" id="tp-center">
+      <div class="card">
+        <div class="card-title">🏫 بيانات السنتر</div>
+        <div class="field"><label>اسم السنتر</label><input type="text" id="ct-name" placeholder="مثال: سنتر النجاح"></div>
+        <div class="field"><label>العنوان بالتفصيل</label><input type="text" id="ct-addr" placeholder="الحي والشارع..."></div>
+        <div class="field"><label>رقم التليفون</label><input type="tel" id="ct-phone" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label>واتساب (اختياري)</label><input type="tel" id="ct-wa" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label>ملاحظة إضافية</label><textarea id="ct-note" placeholder="أي معلومة تانية..."></textarea></div>
+        <button class="btn btn-green" onclick="saveCenter()">💾 حفظ البيانات</button>
+      </div>
+    </div>
+
+    <!-- TAB: Notices -->
+    <div class="tab-pane" id="tp-notices">
+      <div class="card">
+        <div class="card-title">📌 الملاحظات المهمة</div>
+        <div id="notices-editor"></div>
+        <div class="field" style="margin-top:8px"><label>ملاحظة جديدة</label><textarea id="new-notice-text" placeholder="اكتب الملاحظة..."></textarea></div>
+        <button class="btn btn-green" onclick="addNotice()">إضافة الملاحظة</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+var PASS = 'mohamed ali';
+
+var DB = {
+  questions: [],
+  responses: [],
+  schedule: [
+    {day:'السبت', grade:'الابتدائي', time:'4:00م - 6:00م'},
+    {day:'الاثنين', grade:'الإعدادي', time:'5:00م - 7:00م'}
+  ],
+  center: {name:'', addr:'', phone:'', wa:'', note:''},
+  notices: ['أهلاً وسهلاً في منصة أ. محمد علي سليمان 🎉']
+};
+
+// current quiz state
+var quizStudent = null;
+var quizAnswers = {};
+var quizDone = false;
+
+// add-question state
+var newQType = 'mcq';
+var newQOptions = [];      // [{text, correct}]
+var correctOptIndex = -1;
+
+// ============================================================
+// STORAGE
+// ============================================================
+function dbLoad() {
+  try { var s = localStorage.getItem('maali_db6'); if (s) DB = JSON.parse(s); } catch(e){}
+}
+function dbSave() {
+  try { localStorage.setItem('maali_db6', JSON.stringify(DB)); } catch(e){}
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goTo(id) {
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'home') renderHomeNotices();
+  if (id === 'pg-teacher') renderTeacher();
+}
+
+// ============================================================
+// OVERLAYS
+// ============================================================
+function openSheet(id) {
+  document.getElementById(id).classList.add('open');
+  if (id === 'sh-sched') renderSchedView();
+  if (id === 'sh-center') renderCenterView();
+}
+function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+function maybeCloseSheet(e, id) { if (e.target === document.getElementById(id)) closeSheet(id); }
+
+// ============================================================
+// HOME
+// ============================================================
+function renderHomeNotices() {
+  var el = document.getElementById('home-notices');
+  if (!DB.notices || DB.notices.length === 0) {
+    el.innerHTML = '<div style="font-size:12px;color:rgba(255,255,255,.35)">لا توجد ملاحظات</div>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < DB.notices.length; i++) {
+    h += '<div class="notice-item">' + escHtml(DB.notices[i]) + '</div>';
+  }
+  el.innerHTML = h;
+}
+
+function renderSchedView() {
+  var el = document.getElementById('sched-view-content');
+  if (!DB.schedule || DB.schedule.length === 0) {
+    el.innerHTML = '<p style="color:var(--gray);font-size:13px">لا يوجد جدول.</p>'; return;
+  }
+  var h = '<table class="sched-table"><thead><tr><th>اليوم</th><th>الفئة</th><th>الوقت</th></tr></thead><tbody>';
+  for (var i = 0; i < DB.schedule.length; i++) {
+    h += '<tr><td>' + escHtml(DB.schedule[i].day) + '</td><td>' + escHtml(DB.schedule[i].grade) + '</td><td>' + escHtml(DB.schedule[i].time) + '</td></tr>';
+  }
+  el.innerHTML = h + '</tbody></table>';
+}
+
+function renderCenterView() {
+  var c = DB.center;
+  var el = document.getElementById('center-view-content');
+  if (!c.name && !c.addr) { el.innerHTML = '<p style="color:var(--gray);font-size:13px">لم تتم إضافة بيانات.</p>'; return; }
+  var h = '<div class="center-card"><h3>' + escHtml(c.name || 'السنتر') + '</h3>';
+  if (c.addr) h += '<p>📍 ' + escHtml(c.addr) + '</p>';
+  if (c.phone) h += '<p>📞 <a href="tel:' + escHtml(c.phone) + '">' + escHtml(c.phone) + '</a></p>';
+  if (c.wa) h += '<p>💬 واتساب: <a href="https://wa.me/2' + escHtml(c.wa) + '">' + escHtml(c.wa) + '</a></p>';
+  if (c.note) h += '<p style="margin-top:6px">' + escHtml(c.note) + '</p>';
+  el.innerHTML = h + '</div>';
+}
+
+// ============================================================
+// STUDENT QUIZ
+// ============================================================
+function startQuiz() {
+  var name = document.getElementById('s-name').value.trim();
+  var cls = document.getElementById('s-class').value;
+  if (!name) { alert('اكتب اسمك!'); return; }
+  if (!cls) { alert('اختار الصف!'); return; }
+  if (DB.questions.length === 0) { alert('مفيش أسئلة متاحة دلوقتي!'); return; }
+
+  quizStudent = { name: name, cls: cls, time: new Date().toLocaleString('ar-EG') };
+  quizAnswers = {};
+  quizDone = false;
+
+  document.getElementById('quiz-nav-title').textContent = '👋 ' + name;
+  renderQuizBody();
+  goTo('pg-quiz');
+}
+
+function renderQuizBody() {
+  var h = '';
+  for (var i = 0; i < DB.questions.length; i++) {
+    var q = DB.questions[i];
+    h += '<div class="q-card">';
+    h += '<div class="q-badge">سؤال ' + (i+1) + ' / ' + DB.questions.length + '</div>';
+    h += '<div class="q-text">' + escHtml(q.text) + '</div>';
+    if (q.type === 'mcq') {
+      h += '<div class="q-options" id="q-opts-' + i + '">';
+      for (var j = 0; j < q.options.length; j++) {
+        h += '<button class="q-opt" id="q-opt-' + i + '-' + j + '" onclick="pickOption(' + i + ',' + j + ')">' + escHtml(q.options[j]) + '</button>';
+      }
+      h += '</div>';
+    } else {
+      h += '<textarea class="field" style="width:100%;margin-top:4px" id="q-text-' + i + '" placeholder="اكتب إجابتك هنا..."></textarea>';
+    }
+    h += '<div class="q-feedback" id="q-fb-' + i + '" style="display:none"></div>';
+    h += '</div>';
+  }
+  document.getElementById('quiz-body').innerHTML = h;
+  document.getElementById('btn-submit').style.display = 'block';
+
+  // wire text areas
+  for (var i = 0; i < DB.questions.length; i++) {
+    if (DB.questions[i].type === 'txt') {
+      (function(idx) {
+        var ta = document.getElementById('q-text-' + idx);
+        if (ta) ta.oninput = function() { quizAnswers[idx] = this.value; };
+      })(i);
+    }
+  }
+}
+
+function pickOption(qi, oi) {
+  if (quizDone) return;
+  var q = DB.questions[qi];
+  var btns = document.getElementById('q-opts-' + qi).querySelectorAll('.q-opt');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('selected');
+  btns[oi].classList.add('selected');
+  quizAnswers[qi] = oi;
+}
+
+function confirmExit() {
+  if (confirm('هل تريد الخروج من المسابقة؟')) goTo('home');
+}
+
+function submitQuiz() {
+  var unanswered = 0;
+  for (var i = 0; i < DB.questions.length; i++) {
+    if (quizAnswers[i] === undefined || quizAnswers[i] === '') unanswered++;
+  }
+  if (unanswered > 0 && !confirm('فيه ' + unanswered + ' سؤال بدون إجابة. هل تكمل؟')) return;
+
+  quizDone = true;
+  var score = 0, total = 0;
+
+  for (var i = 0; i < DB.questions.length; i++) {
+    var q = DB.questions[i];
+    var fb = document.getElementById('q-fb-' + i);
+    fb.style.display = 'block';
+
+    if (q.type === 'mcq') {
+      total++;
+      var chosen = quizAnswers[i];
+      var correct = q.correctIndex;
+      var optBtns = document.getElementById('q-opts-' + i).querySelectorAll('.q-opt');
+
+      // disable and color
+      for (var j = 0; j < optBtns.length; j++) {
+        optBtns[j].disabled = true;
+        optBtns[j].classList.remove('selected');
+        if (j === correct) optBtns[j].classList.add('correct');
+        else if (chosen !== undefined && j === chosen && chosen !== correct) optBtns[j].classList.add('wrong');
+      }
+
+      if (chosen === correct) {
+        score++;
+        fb.className = 'q-feedback ok';
+        fb.textContent = '✅ إجابة صحيحة!';
+      } else {
+        fb.className = 'q-feedback bad';
+        fb.textContent = '❌ إجابة غلط. الصحيح: ' + q.options[correct];
+      }
+    } else {
+      var ta = document.getElementById('q-text-' + i);
+      if (ta) ta.disabled = true;
+      if (q.modelAnswer) {
+        fb.className = 'q-feedback note';
+        fb.textContent = '📝 الإجابة النموذجية: ' + q.modelAnswer;
+      } else {
+        fb.style.display = 'none';
+      }
+    }
+  }
+
+  var pct = total > 0 ? Math.round(score / total * 100) : null;
+  var msg = pct === null ? '✅ تم إرسال إجاباتك!'
+    : pct >= 90 ? '🏆 ممتاز! أداء رائع جداً!'
+    : pct >= 75 ? '👏 جيد جداً! أحسنت!'
+    : pct >= 60 ? '✅ جيد! استمر في المذاكرة!'
+    : '💪 حاول تاني، أنت قادر!';
+
+  var banner = '<div class="result-banner">';
+  banner += '<div class="result-score">' + (total > 0 ? score + '/' + total + ' (' + pct + '%)' : '✅') + '</div>';
+  banner += '<div class="result-msg">' + msg + '</div>';
+  banner += '</div>';
+  document.getElementById('quiz-body').insertAdjacentHTML('afterbegin', banner);
+  document.getElementById('btn-submit').innerHTML = '🏠 العودة للرئيسية';
+  document.getElementById('btn-submit').onclick = function() { goTo('home'); };
+  window.scrollTo(0, 0);
+
+  DB.responses.push({
+    name: quizStudent.name, cls: quizStudent.cls, time: quizStudent.time,
+    score: score, total: total, pct: pct,
+    answers: JSON.parse(JSON.stringify(quizAnswers)),
+    qs: JSON.parse(JSON.stringify(DB.questions))
+  });
+  dbSave();
+}
+
+// ============================================================
+// LOGIN
+// ============================================================
+function doLogin() {
+  var p = document.getElementById('pass-input').value;
+  if (p === PASS) {
+    document.getElementById('login-err').style.display = 'none';
+    document.getElementById('pass-input').value = '';
+    goTo('pg-teacher');
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+
+// ============================================================
+// TEACHER TABS
+// ============================================================
+function switchTab(btn, paneId) {
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('.tab-pane');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  for (var i = 0; i < panes.length; i++) panes[i].classList.remove('active');
+  btn.classList.add('active');
+  document.getElementById(paneId).classList.add('active');
+  if (paneId === 'tp-responses') renderResponses();
+}
+
+function renderTeacher() {
+  document.getElementById('today-date').textContent =
+    new Date().toLocaleDateString('ar-EG', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  renderQuestionsList();
+  renderResponses();
+  renderSchedEditor();
+  renderCenterEditor();
+  renderNoticesEditor();
+  initAddQForm();
+}
+
+// ============================================================
+// QUESTIONS LIST (admin)
+// ============================================================
+function renderQuestionsList() {
+  var el = document.getElementById('questions-list');
+  if (DB.questions.length === 0) {
+    el.innerHTML = '<div class="yellow-note">📭 لا توجد أسئلة اليوم. اذهب لتبويب "إضافة" لتضيف أسئلة.</div>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < DB.questions.length; i++) {
+    var q = DB.questions[i];
+    h += '<div class="admin-q">';
+    h += '<div class="admin-q-top">';
+    h += '<span class="type-badge ' + (q.type === 'mcq' ? 'badge-mcq' : 'badge-txt') + '">' + (q.type === 'mcq' ? 'اختيار متعدد' : 'إجابة نصية') + '</span>';
+    h += '<button class="btn btn-red-o btn-sm" onclick="deleteQuestion(' + i + ')">🗑️ حذف</button>';
+    h += '</div>';
+    h += '<div class="admin-q-text">' + (i+1) + '. ' + escHtml(q.text) + '</div>';
+    if (q.type === 'mcq') {
+      h += '<div class="admin-q-opts">';
+      for (var j = 0; j < q.options.length; j++) {
+        var isC = (j === q.correctIndex);
+        h += '<span class="' + (isC ? 'correct-opt' : '') + '">' + (isC ? '✅ ' : '◦ ') + escHtml(q.options[j]) + '</span>';
+        if (j < q.options.length - 1) h += ' &nbsp;|&nbsp; ';
+      }
+      h += '</div>';
+    } else if (q.modelAnswer) {
+      h += '<div style="font-size:12px;color:var(--green);margin-top:4px">✓ النموذجية: ' + escHtml(q.modelAnswer) + '</div>';
+    }
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+
+function deleteQuestion(i) {
+  if (!confirm('حذف السؤال: "' + DB.questions[i].text + '"؟')) return;
+  DB.questions.splice(i, 1);
+  dbSave();
+  renderQuestionsList();
+}
+
+function clearDay() {
+  if (!confirm('هتمسح كل الأسئلة وكل إجابات الطلاب. متأكد؟')) return;
+  DB.questions = [];
+  DB.responses = [];
+  dbSave();
+  renderTeacher();
+}
+
+// ============================================================
+// ADD QUESTION FORM
+// ============================================================
+function initAddQForm() {
+  newQType = 'mcq';
+  newQOptions = [{text:'', correct:true}, {text:'', correct:false}];
+  correctOptIndex = 0;
+  document.getElementById('new-q-text').value = '';
+  document.getElementById('model-answer').value = '';
+  document.getElementById('type-btn-mcq').classList.add('active');
+  document.getElementById('type-btn-txt').classList.remove('active');
+  document.getElementById('mcq-section').style.display = 'block';
+  document.getElementById('txt-section').style.display = 'none';
+  renderOptsBuilder();
+}
+
+function setQType(t) {
+  newQType = t;
+  document.getElementById('type-btn-mcq').classList.toggle('active', t === 'mcq');
+  document.getElementById('type-btn-txt').classList.toggle('active', t === 'txt');
+  document.getElementById('mcq-section').style.display = t === 'mcq' ? 'block' : 'none';
+  document.getElementById('txt-section').style.display = t === 'txt' ? 'block' : 'none';
+}
+
+function renderOptsBuilder() {
+  var el = document.getElementById('opts-builder');
+  var h = '';
+  for (var i = 0; i < newQOptions.length; i++) {
+    var isC = (i === correctOptIndex);
+    h += '<div class="opt-row ' + (isC ? 'is-correct' : '') + '" id="opt-row-' + i + '">';
+    h += '<div class="opt-row-radio" onclick="setCorrect(' + i + ')">' + (isC ? '' : '') + '</div>';
+    h += '<input type="text" placeholder="الخيار ' + (i+1) + '..." value="' + escAttr(newQOptions[i].text) + '" onchange="updateOptText(' + i + ',this.value)" oninput="updateOptText(' + i + ',this.value)">';
+    if (newQOptions.length > 2) {
+      h += '<button class="opt-row-del" onclick="removeOption(' + i + ')">✕</button>';
+    }
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+
+function setCorrect(i) {
+  correctOptIndex = i;
+  // update visual only
+  var rows = document.getElementById('opts-builder').querySelectorAll('.opt-row');
+  for (var j = 0; j < rows.length; j++) {
+    rows[j].classList.toggle('is-correct', j === i);
+    var radio = rows[j].querySelector('.opt-row-radio');
+    radio.innerHTML = j === i ? '<span style="color:#fff;font-size:11px;font-weight:700">✓</span>' : '';
+  }
+}
+
+function updateOptText(i, val) {
+  newQOptions[i].text = val;
+}
+
+function addOption() {
+  newQOptions.push({text:'', correct:false});
+  renderOptsBuilder();
+}
+
+function removeOption(i) {
+  if (newQOptions.length <= 2) { alert('لازم يكون عندك خيارين على الأقل!'); return; }
+  newQOptions.splice(i, 1);
+  if (correctOptIndex >= newQOptions.length) correctOptIndex = newQOptions.length - 1;
+  renderOptsBuilder();
+}
+
+function addQuestion() {
+  var text = document.getElementById('new-q-text').value.trim();
+  if (!text) { alert('اكتب نص السؤال!'); return; }
+
+  if (newQType === 'mcq') {
+    // sync texts from inputs
+    var inputs = document.getElementById('opts-builder').querySelectorAll('input[type=text]');
+    for (var i = 0; i < inputs.length && i < newQOptions.length; i++) {
+      newQOptions[i].text = inputs[i].value.trim();
+    }
+    var opts = [];
+    for (var i = 0; i < newQOptions.length; i++) {
+      if (newQOptions[i].text) opts.push(newQOptions[i].text);
+    }
+    if (opts.length < 2) { alert('لازم تكتب خيارين على الأقل!'); return; }
+    if (correctOptIndex < 0 || !newQOptions[correctOptIndex] || !newQOptions[correctOptIndex].text) {
+      alert('اختار الإجابة الصحيحة بالضغط على الدائرة ◯!'); return;
+    }
+    // figure out correct index in final opts array
+    var ci = 0;
+    var filledBefore = 0;
+    for (var i = 0; i < newQOptions.length; i++) {
+      if (newQOptions[i].text) {
+        if (i === correctOptIndex) { ci = filledBefore; break; }
+        filledBefore++;
+      }
+    }
+    DB.questions.push({type:'mcq', text:text, options:opts, correctIndex:ci});
+  } else {
+    var ma = document.getElementById('model-answer').value.trim();
+    DB.questions.push({type:'txt', text:text, modelAnswer:ma});
+  }
+
+  dbSave();
+  renderQuestionsList();
+  initAddQForm();
+  alert('✅ تمت إضافة السؤال!');
+}
+
+// ============================================================
+// RESPONSES
+// ============================================================
+function renderResponses() {
+  var el = document.getElementById('responses-list');
+  var sg = document.getElementById('stats-grid');
+  var mcqR = DB.responses.filter(function(r){ return r.total > 0; });
+  var avg = 0;
+  if (mcqR.length > 0) {
+    var sum = 0;
+    for (var i = 0; i < mcqR.length; i++) sum += mcqR[i].pct;
+    avg = Math.round(sum / mcqR.length);
+  }
+  sg.innerHTML =
+    '<div class="stat-box"><div class="stat-num">' + DB.responses.length + '</div><div class="stat-lbl">مشاركون</div></div>' +
+    '<div class="stat-box"><div class="stat-num">' + DB.questions.length + '</div><div class="stat-lbl">أسئلة اليوم</div></div>' +
+    '<div class="stat-box"><div class="stat-num">' + (mcqR.length > 0 ? avg + '%' : '—') + '</div><div class="stat-lbl">متوسط الدرجات</div></div>';
+
+  if (DB.responses.length === 0) { el.innerHTML = '<div class="empty-msg">📭 لا توجد إجابات بعد.</div>'; return; }
+  var h = '';
+  for (var i = DB.responses.length - 1; i >= 0; i--) {
+    var r = DB.responses[i];
+    h += '<div class="resp-card">';
+    h += '<div class="resp-top">';
+    h += '<div><div class="resp-name">' + escHtml(r.name) + '</div><div class="resp-class">' + escHtml(r.cls) + ' · ' + r.time + '</div></div>';
+    if (r.total > 0) h += '<div class="resp-score">' + r.score + '/' + r.total + ' (' + r.pct + '%)</div>';
+    else h += '<div class="resp-score text-only">نصي ✅</div>';
+    h += '</div>';
+    if (r.qs) {
+      h += '<div class="resp-detail">';
+      for (var j = 0; j < r.qs.length; j++) {
+        var q = r.qs[j];
+        if (q.type === 'mcq') {
+          var ok = r.answers[j] === q.correctIndex;
+          var ansText = (r.answers[j] !== undefined && q.options) ? q.options[r.answers[j]] : '—';
+          h += '<span style="color:' + (ok ? 'var(--green)' : 'var(--red)') + '">' + (ok ? '✓' : '✗') + ' ' + escHtml(q.text.substring(0,28)) + '... : ' + escHtml(ansText) + '</span><br>';
+        } else {
+          h += '📝 ' + escHtml(q.text.substring(0,28)) + '... : ' + escHtml(r.answers[j] || '—') + '<br>';
+        }
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+
+// ============================================================
+// SCHEDULE EDITOR
+// ============================================================
+function renderSchedEditor() {
+  var el = document.getElementById('sc-editor');
+  if (!DB.schedule || DB.schedule.length === 0) DB.schedule = [{day:'',grade:'',time:''}];
+  var h = '';
+  for (var i = 0; i < DB.schedule.length; i++) {
+    h += '<div class="sc-row">';
+    h += '<input type="text" placeholder="اليوم" value="' + escAttr(DB.schedule[i].day) + '" data-si="' + i + '" data-sk="day">';
+    h += '<input type="text" placeholder="الفئة" value="' + escAttr(DB.schedule[i].grade) + '" data-si="' + i + '" data-sk="grade">';
+    h += '<input type="text" placeholder="الوقت" value="' + escAttr(DB.schedule[i].time) + '" data-si="' + i + '" data-sk="time">';
+    h += '<button class="btn btn-red-o btn-sm" onclick="deleteSchedRow(' + i + ')">✕</button>';
+    h += '</div>';
+  }
+  el.innerHTML = h;
+  var inputs = el.querySelectorAll('input');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', function(){
+      DB.schedule[parseInt(this.dataset.si)][this.dataset.sk] = this.value;
+    });
+  }
+}
+function addSchedRow() { DB.schedule.push({day:'',grade:'',time:''}); renderSchedEditor(); }
+function deleteSchedRow(i) { DB.schedule.splice(i,1); renderSchedEditor(); }
+function saveSched() { dbSave(); alert('✅ تم حفظ الجدول!'); }
+
+// ============================================================
+// CENTER EDITOR
+// ============================================================
+function renderCenterEditor() {
+  var c = DB.center;
+  document.getElementById('ct-name').value = c.name || '';
+  document.getElementById('ct-addr').value = c.addr || '';
+  document.getElementById('ct-phone').value = c.phone || '';
+  document.getElementById('ct-wa').value = c.wa || '';
+  document.getElementById('ct-note').value = c.note || '';
+}
+function saveCenter() {
+  DB.center = {
+    name: document.getElementById('ct-name').value.trim(),
+    addr: document.getElementById('ct-addr').value.trim(),
+    phone: document.getElementById('ct-phone').value.trim(),
+    wa: document.getElementById('ct-wa').value.trim(),
+    note: document.getElementById('ct-note').value.trim()
+  };
+  dbSave(); alert('✅ تم حفظ بيانات السنتر!');
+}
+
+// ============================================================
+// NOTICES EDITOR
+// ============================================================
+function renderNoticesEditor() {
+  var el = document.getElementById('notices-editor');
+  if (!DB.notices || DB.notices.length === 0) { el.innerHTML = '<div class="empty-msg">لا توجد ملاحظات.</div>'; return; }
+  var h = '';
+  for (var i = 0; i < DB.notices.length; i++) {
+    h += '<div class="notice-row-ed">';
+    h += '<textarea data-ni="' + i + '">' + escHtml(DB.notices[i]) + '</textarea>';
+    h += '<button class="btn btn-red-o btn-sm" onclick="deleteNotice(' + i + ')">🗑️</button>';
+    h += '</div>';
+  }
+  el.innerHTML = h;
+  var tas = el.querySelectorAll('textarea');
+  for (var i = 0; i < tas.length; i++) {
+    tas[i].addEventListener('input', function(){ DB.notices[parseInt(this.dataset.ni)] = this.value; });
+  }
+}
+function addNotice() {
+  var txt = document.getElementById('new-notice-text').value.trim();
+  if (!txt) { alert('اكتب الملاحظة!'); return; }
+  DB.notices.push(txt);
+  document.getElementById('new-notice-text').value = '';
+  dbSave(); renderNoticesEditor(); renderHomeNotices();
+  alert('✅ تمت الإضافة!');
+}
+function deleteNotice(i) {
+  if (!confirm('حذف هذه الملاحظة؟')) return;
+  DB.notices.splice(i, 1);
+  dbSave(); renderNoticesEditor(); renderHomeNotices();
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function escHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escAttr(s) { return escHtml(s); }
+
+// ============================================================
+// INIT
+// ============================================================
+dbLoad();
+renderHomeNotices();
+</script>
+</body>
+</html>
